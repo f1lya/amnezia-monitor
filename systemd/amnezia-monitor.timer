@@ -2,8 +2,7 @@
 Description=Run AmneziaWG monitor every minute
 
 [Timer]
-OnBootSec=1min
-OnUnitActiveSec=1min
+OnCalendar=*-*-* *:*:00
 AccuracySec=5s
 Persistent=true
 
