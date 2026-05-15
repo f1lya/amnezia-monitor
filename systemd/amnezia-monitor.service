@@ -5,6 +5,7 @@ Requires=docker.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=-/opt/amnezia-monitor/.env
 
 # Рабочая директория проекта
 WorkingDirectory=/opt/amnezia-monitor
@@ -13,7 +14,7 @@ WorkingDirectory=/opt/amnezia-monitor
 ExecStart=/opt/amnezia-monitor/venv/bin/python app.py
 
 # Пользователь
-User=f1lya
+User=__AMNEZIA_MONITOR_USER__
 
 # Security hardening
 NoNewPrivileges=true

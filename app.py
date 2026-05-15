@@ -13,6 +13,7 @@ AmneziaWG / WireGuard monitoring collector
 """
 
 import json
+import os
 import subprocess
 import time
 
@@ -24,11 +25,37 @@ from pathlib import Path
 # КОНФИГУРАЦИЯ
 # -------------------------------------------------------------------
 
+PROJECT_DIR = Path(__file__).resolve().parent
+ENV_FILE = PROJECT_DIR / ".env"
+
+
+def load_env_file(path):
+    """
+    Загружает простые KEY=VALUE строки из .env, не перезаписывая уже
+    заданные переменные окружения.
+    """
+
+    if not path.exists():
+        return
+
+    with open(path, "r") as f:
+        for raw_line in f:
+            line = raw_line.strip()
+
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+load_env_file(ENV_FILE)
+
 # Имя Docker контейнера с AmneziaWG
-CONTAINER = "amnezia-awg2"
+CONTAINER = os.environ.get("AMNEZIA_MONITOR_CONTAINER", "amnezia-awg2")
 
 # Базовая директория monitor
-BASE_DIR = Path("/opt/amnezia-monitor")
+BASE_DIR = Path(os.environ.get("AMNEZIA_MONITOR_BASE_DIR", "/opt/amnezia-monitor"))
 
 # Runtime файлы
 STATE_FILE = BASE_DIR / "state.json"
@@ -36,7 +63,7 @@ LOG_FILE = BASE_DIR / "logs/events.jsonl"
 PEERS_FILE = BASE_DIR / "peers.json"
 
 # Peer считается offline если handshake старше этого значения
-OFFLINE_THRESHOLD = 90
+OFFLINE_THRESHOLD = int(os.environ.get("AMNEZIA_MONITOR_OFFLINE_THRESHOLD", "90"))
 
 
 # -------------------------------------------------------------------
