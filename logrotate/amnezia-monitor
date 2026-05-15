@@ -1,0 +1,8 @@
+/opt/amnezia-monitor/logs/*.jsonl {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    copytruncate
+}

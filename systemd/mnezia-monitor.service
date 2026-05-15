@@ -5,9 +5,20 @@ Requires=docker.service
 
 [Service]
 Type=oneshot
+
+# Рабочая директория проекта
 WorkingDirectory=/opt/amnezia-monitor
+
+# Python из venv
 ExecStart=/opt/amnezia-monitor/venv/bin/python app.py
+
+# Пользователь
 User=f1lya
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
 
 [Install]
 WantedBy=multi-user.target
