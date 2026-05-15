@@ -24,8 +24,6 @@ set -a
 source .env
 set +a
 
-: "${AMNEZIA_MONITOR_USER:?AMNEZIA_MONITOR_USER is required in .env}"
-
 echo ""
 echo "[3/8] Activating virtualenv..."
 source venv/bin/activate
@@ -36,8 +34,7 @@ pip install -r requirements.txt
 
 echo ""
 echo "[5/8] Installing systemd units..."
-sed "s|__AMNEZIA_MONITOR_USER__|${AMNEZIA_MONITOR_USER}|g" systemd/amnezia-monitor.service > /tmp/amnezia-monitor.service
-sudo install -m 644 /tmp/amnezia-monitor.service /etc/systemd/system/amnezia-monitor.service
+sudo install -m 644 systemd/amnezia-monitor.service /etc/systemd/system/amnezia-monitor.service
 sudo install -m 644 systemd/amnezia-monitor.timer /etc/systemd/system/amnezia-monitor.timer
 
 echo ""
