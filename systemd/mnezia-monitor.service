@@ -1,0 +1,13 @@
+[Unit]
+Description=AmneziaWG monitor
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/amnezia-monitor
+ExecStart=/opt/amnezia-monitor/venv/bin/python app.py
+User=f1lya
+
+[Install]
+WantedBy=multi-user.target
